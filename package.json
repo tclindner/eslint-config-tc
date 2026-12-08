@@ -49,7 +49,7 @@
     "jest": "30.5.2",
     "npm-package-json-lint": "11.4.0",
     "npm-package-json-lint-config-default": "10.0.0",
-    "prettier": "3.10.1"
+    "prettier": "3.10.2"
   },
   "peerDependencies": {
     "@eslint/js": "^10.0.0",
