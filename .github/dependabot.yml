@@ -12,9 +12,6 @@ updates:
         - "@eslint/*"
         - "@vitest/eslint-plugin"
         - "eslint-config-*"
-    vitest-dependencies:
-      patterns:
-        - "vitest"
     npm-package-json-lint-dependencies:
       patterns:
         - "npm-package-json-lint"
