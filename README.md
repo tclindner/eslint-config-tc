@@ -18,7 +18,7 @@ First thing first, let's make sure you have the necessary pre-requisites.
 
 #### Node
 
-* [Node.js](https://nodejs.org/) - v20.0.0+
+* [Node.js](https://nodejs.org/) - v22.13.0+
 * [npm](http://npmjs.com) - v10.0.0+
 
 ### Command
@@ -27,7 +27,7 @@ First thing first, let's make sure you have the necessary pre-requisites.
 npx install-peerdeps --dev eslint-config-tc
 ```
 
-> @eslint/js, eslint, eslint-plugin-import-x, eslint-plugin-jest, eslint-plugin-prettier, eslint-plugin-unicorn, and prettier are peer dependencies and must be installed.
+> @eslint/js, @vitest/eslint-plugin, eslint, eslint-config-prettier, eslint-plugin-import-x, eslint-plugin-prettier, eslint-plugin-unicorn, and prettier are peer dependencies and must be installed.
 
 ## Usage
 

@@ -62,6 +62,10 @@ export default {
           '**/jest.config.js',
           // jest setup
           '**/jest.setup.js',
+          // vitest config
+          '**/vitest.config.{js,mjs}',
+          // vitest setup
+          '**/vitest.setup.js',
           // vue-cli config
           '**/vue.config.js',
           // webpack config

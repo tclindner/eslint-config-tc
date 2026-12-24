@@ -1,4 +1,4 @@
-import {describe, test, expect} from '@jest/globals';
+import {describe, test, expect} from 'vitest';
 import {ESLint} from 'eslint';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
