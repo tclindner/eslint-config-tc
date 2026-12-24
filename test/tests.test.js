@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict';
-import {describe, test} from 'node:test';
+import {describe, test, expect} from 'vitest';
 import {ESLint} from 'eslint';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -10,14 +9,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 describe('eslint config tests', () => {
   describe('eslint config', () => {
     test('should be an array', () => {
-      assert.ok(Array.isArray(eslintConfig));
+      expect(Array.isArray(eslintConfig)).toBe(true);
     });
 
     test('array elements should be objects', () => {
       const configObjects = eslintConfig.filter((item) => typeof item === 'object' && item !== null);
 
-      assert.ok(configObjects.length > 0);
-      assert.ok(configObjects.every((config) => typeof config === 'object'));
+      expect(configObjects.length).toBeGreaterThan(0);
+      expect(configObjects.every((config) => typeof config === 'object')).toBe(true);
     });
   });
 
@@ -34,10 +33,10 @@ describe('eslint config tests', () => {
       const errorMessages = results[0].messages;
       const error = errorMessages[0];
 
-      assert.equal(error.ruleId, 'no-console');
-      assert.equal(error.line, expectedErrorLineNumber);
-      assert.equal(error.column, expectedErrorColumnNumber);
-      assert.equal(error.message, 'Unexpected console statement.');
+      expect(error.ruleId).toStrictEqual('no-console');
+      expect(error.line).toStrictEqual(expectedErrorLineNumber);
+      expect(error.column).toStrictEqual(expectedErrorColumnNumber);
+      expect(error.message).toStrictEqual('Unexpected console statement.');
     });
   });
 });

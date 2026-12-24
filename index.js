@@ -1,5 +1,5 @@
 import js from '@eslint/js';
-import jestPlugin from 'eslint-plugin-jest';
+import vitestPlugin from '@vitest/eslint-plugin';
 import unicornPlugin from 'eslint-plugin-unicorn';
 import prettierPlugin from 'eslint-plugin-prettier';
 import importPlugin from 'eslint-plugin-import-x';
@@ -13,7 +13,7 @@ import errors from './rules/errors.js';
 import es6 from './rules/es6.js';
 import variables from './rules/variables.js';
 import prettierRules from './rules/prettier.js';
-import jestRules from './rules/jest.js';
+import vitestRules from './rules/vitest.js';
 import unicornRules from './rules/unicorn.js';
 import importRules from './rules/imports.js';
 
@@ -22,8 +22,8 @@ export default [
   // ESLint recommended
   js.configs.recommended,
 
-  // Jest recommended flag config
-  jestPlugin.configs['flat/recommended'],
+  // Vitest recommended config
+  vitestPlugin.configs.recommended,
 
   // Unicorn recommended config
   unicornPlugin.configs.recommended,
@@ -34,7 +34,7 @@ export default [
   // Main config
   {
     plugins: {
-      jest: jestPlugin,
+      vitest: vitestPlugin,
       prettier: prettierPlugin,
       'import-x': importPlugin,
     },
@@ -63,7 +63,7 @@ export default [
       ...es6.rules,
       ...variables.rules,
       ...prettierRules.rules,
-      ...jestRules.rules,
+      ...vitestRules.rules,
       ...unicornRules.rules,
       ...importRules.rules,
       strict: 'error',
