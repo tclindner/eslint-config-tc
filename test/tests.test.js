@@ -1,5 +1,5 @@
 import {describe, test, expect} from '@jest/globals';
-import {ESLint} from 'eslint';
+import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import eslintConfig from '../index.js';
@@ -21,15 +21,26 @@ describe('eslint config tests', () => {
   });
 
   describe('run eslint and make sure it runs', () => {
-    test('eslint should run without failing', async () => {
+    test('eslint should run without failing', () => {
       const code = 'console.log("doh, I used the wrong quotes");\n';
+      const rootDirectory = path.resolve(__dirname, '..');
+      const eslintBin = path.join(rootDirectory, 'node_modules', 'eslint', 'bin', 'eslint.js');
+
+      // Run ESLint in its own process. Plugins may `require()` ES modules, which Jest doesn't support on Node.js 22.
+      const {stdout, stderr} = spawnSync(
+        process.execPath,
+        [eslintBin, '--stdin', '--stdin-filename', 'test-file.js', '--format', 'json'],
+        {cwd: rootDirectory, input: code, encoding: 'utf8'},
+      );
+
+      // ESLint only writes JSON to stdout when it runs to completion
+      if (!stdout) {
+        throw new Error(`ESLint failed to run: ${stderr}`);
+      }
+
       const expectedErrorLineNumber = 1;
       const expectedErrorColumnNumber = 1;
-      const linter = new ESLint({
-        overrideConfigFile: path.resolve(__dirname, '..', 'eslint.config.js'),
-      });
-
-      const results = await linter.lintText(code, {filePath: 'test-file.js'});
+      const results = JSON.parse(stdout);
       const errorMessages = results[0].messages;
       const error = errorMessages[0];
 
