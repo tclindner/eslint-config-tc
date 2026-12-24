@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   build:
+    # `published` also fires for prereleases, which prerelease.yml handles
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
